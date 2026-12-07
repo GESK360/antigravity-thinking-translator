@@ -1,0 +1,7 @@
+{
+  "name": "thought_panel",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Native Antigravity sidecar UI for real-time Chinese chain-of-thought translation"
+}

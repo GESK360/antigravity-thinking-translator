@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>思维链翻译</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">中</span>
+          <div class="brand-text">
+            <h1>思维链翻译</h1>
+            <p id="status-line" class="status-line">正在连接当前会话…</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="segmented" role="group" aria-label="显示模式">
+            <button type="button" class="seg-btn active" data-mode="bilingual">双语</button>
+            <button type="button" class="seg-btn" data-mode="zh-only">纯中文</button>
+          </div>
+          <button type="button" id="btn-retranslate-all" class="icon-btn" title="重新翻译全部思维链">↻</button>
+          <button type="button" id="btn-settings" class="icon-btn" title="翻译设置与诊断">⚙</button>
+        </div>
+      </div>
+      <div class="search-row">
+        <input id="search-input" type="search" placeholder="搜索思维链内容（中文或英文）…" autocomplete="off">
+        <span id="hook-badge" class="hook-pill" title="主对话内联翻译 Hook 状态">内联: 开启</span>
+      </div>
+    </header>
+
+    <main id="timeline" class="timeline" aria-live="polite">
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">🧠</div>
+        <div class="empty-title">等待思维链输出</div>
+        <div class="empty-desc">当模型在当前会话中产生思考过程（<code>PLANNER_RESPONSE.thinking</code>）时，这里会自动实时翻译为简体中文。</div>
+      </div>
+    </main>
+
+    <button type="button" id="btn-jump-latest" class="jump-latest hidden">↓ 跳到最新</button>
+
+    <aside id="settings-drawer" class="drawer hidden" aria-label="插件设置">
+      <div class="drawer-header">
+        <h2>翻译设置</h2>
+        <button type="button" id="btn-close-settings" class="icon-btn" title="关闭设置">✕</button>
+      </div>
+      <div class="drawer-body">
+        <section class="setting-group">
+          <h3>翻译引擎</h3>
+          <label class="field">
+            <span>首选引擎</span>
+            <select id="cfg-engine">
+              <option value="google-free">Google 免费翻译（免配置，失败自动回退有道）</option>
+              <option value="youdao-free">有道免费翻译（免配置，国内/代理稳定）</option>
+              <option value="mymemory-free">MyMemory 免费翻译（免配置）</option>
+              <option value="openai">OpenAI 兼容 API（DeepSeek / OpenAI / Ollama 等）</option>
+            </select>
+          </label>
+
+          <div id="openai-fields" class="sub-box hidden">
+            <div class="preset-row">
+              <span>快速预设：</span>
+              <button type="button" class="preset-chip" data-preset="deepseek">DeepSeek</button>
+              <button type="button" class="preset-chip" data-preset="openai">OpenAI</button>
+              <button type="button" class="preset-chip" data-preset="ollama">本地 Ollama</button>
+              <button type="button" class="preset-chip" data-preset="lmstudio">LM Studio</button>
+            </div>
+            <label class="field">
+              <span>Base URL</span>
+              <input id="cfg-openai-base" type="url" placeholder="https://api.deepseek.com/v1">
+            </label>
+            <label class="field">
+              <span>模型名称 (Model)</span>
+              <input id="cfg-openai-model" type="text" placeholder="deepseek-chat">
+            </label>
+            <label class="field">
+              <span>API Key（本地 Ollama/LM Studio 可留空）</span>
+              <div class="key-row">
+                <input id="cfg-openai-key" type="password" placeholder="输入新密钥（留空保持已保存密钥）" autocomplete="off">
+                <button type="button" id="btn-clear-key" class="ghost-btn">清除</button>
+              </div>
+              <small id="key-status" class="hint"></small>
+            </label>
+            <label class="field">
+              <span>翻译提示词 (System Prompt)</span>
+              <textarea id="cfg-openai-prompt" rows="3"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="setting-group">
+          <h3>主对话内联翻译（PostInvocation Hook）</h3>
+          <label class="toggle-row">
+            <input id="cfg-hook-enabled" type="checkbox">
+            <span>在主对话流中直接插入中文思维链</span>
+          </label>
+          <div class="grid-2">
+            <label class="field">
+              <span>内联展示模式</span>
+              <select id="cfg-hook-mode">
+                <option value="zh-only">仅中文</option>
+                <option value="bilingual">中文 + 折叠原文</option>
+              </select>
+            </label>
+            <label class="toggle-row compact">
+              <input id="cfg-hook-collapsed" type="checkbox">
+              <span>默认折叠细节</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="setting-group">
+          <h3>通用与网络代理</h3>
+          <label class="toggle-row">
+            <input id="cfg-auto-translate" type="checkbox">
+            <span>侧边栏自动翻译新增思维链</span>
+          </label>
+          <label class="toggle-row">
+            <input id="cfg-skip-zh" type="checkbox">
+            <span>原文已为中文时跳过翻译</span>
+          </label>
+          <div class="grid-2">
+            <label class="field">
+              <span>代理模式</span>
+              <select id="cfg-proxy-mode">
+                <option value="auto">自动检测系统代理</option>
+                <option value="manual">手动指定 HTTP 代理</option>
+                <option value="off">禁用代理直连</option>
+              </select>
+            </label>
+            <label class="field" id="proxy-url-wrap">
+              <span>代理地址</span>
+              <input id="cfg-proxy-url" type="text" placeholder="http://127.0.0.1:7890">
+            </label>
+          </div>
+        </section>
+
+        <section class="setting-group">
+          <h3>连通性诊断与缓存</h3>
+          <div class="btn-row">
+            <button type="button" id="btn-diagnose" class="secondary-btn">一键诊断</button>
+            <button type="button" id="btn-clear-cache" class="ghost-btn">清空缓存 (<span id="cache-count">0</span>)</button>
+          </div>
+          <pre id="diagnose-result" class="diag-box hidden"></pre>
+        </section>
+      </div>
+      <div class="drawer-footer">
+        <span id="save-toast" class="save-toast"></span>
+        <button type="button" id="btn-save-settings" class="primary-btn">保存设置</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

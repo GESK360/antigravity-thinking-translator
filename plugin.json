@@ -1,0 +1,13 @@
+{
+  "name": "thought-cn",
+  "displayName": "思维链中文翻译",
+  "description": "实时将 Antigravity 模型的英文思维链（Chain-of-Thought）翻译为简体中文，提供原生侧边栏双语面板与可开关的主对话内联翻译 Hook，支持免配置免费翻译与 OpenAI 兼容 API（DeepSeek / Ollama 等）。",
+  "version": "1.0.0",
+  "repository": "https://github.com/GESK360/antigravity-thinking-translator",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开思维链翻译侧边栏面板，查看当前会话的中文思维链",
+    "帮我配置思维链翻译插件使用 DeepSeek 或本地 Ollama 模型",
+    "切换思维链主对话内联翻译的显示模式或测试翻译连通性"
+  ]
+}

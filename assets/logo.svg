@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="14" x2="112" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="55%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#0891B2" />
+    </linearGradient>
+    <linearGradient id="spark" x1="84" y1="20" x2="110" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded badge with ~10% transparent outer margin -->
+  <rect x="13" y="13" width="102" height="102" rx="24" fill="url(#bg)" />
+  <rect x="14.5" y="14.5" width="99" height="99" rx="22.5" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+
+  <!-- Subtle chain-of-thought nodes in the top-left -->
+  <circle cx="34" cy="36" r="3.5" fill="rgba(255,255,255,0.75)" />
+  <circle cx="48" cy="30" r="2.8" fill="rgba(255,255,255,0.55)" />
+  <path d="M37 34.5 L45.5 31" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Crisp vector glyph "中" -->
+  <rect x="36" y="50" width="56" height="28" rx="6" stroke="#FFFFFF" stroke-width="6.5" fill="rgba(255,255,255,0.08)" />
+  <path d="M64 36 V96" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" />
+
+  <!-- Thought spark star in top-right -->
+  <path d="M96 24 L98.8 31.2 L106 34 L98.8 36.8 L96 44 L93.2 36.8 L86 34 L93.2 31.2 Z" fill="url(#spark)" />
+</svg>

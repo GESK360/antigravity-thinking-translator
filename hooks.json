@@ -1,0 +1,11 @@
+{
+  "thought-cn-inline": {
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "node hooks/post-invocation.mjs",
+        "timeout": 12
+      }
+    ]
+  }
+}

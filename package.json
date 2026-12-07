@@ -1,0 +1,12 @@
+{
+  "name": "antigravity-thought-cn",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Antigravity 思维链中文翻译插件（原生 Sidecar 面板 + 可开关 PostInvocation 内联翻译 Hook）",
+  "scripts": {
+    "test": "node --test test/core.test.mjs",
+    "install:plugin": "node scripts/install.mjs",
+    "uninstall:plugin": "node scripts/install.mjs --uninstall"
+  }
+}
